@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+
+/* ---------------------------------------------
+   THEME VARIABLES
+--------------------------------------------- */
+body.dark {
+    --bg-color: #0d0f14;
+    --card-bg: rgba(255,255,255,0.05);
+    --text-color: #fff;
+    --subtext-color: #bbb;
+    --input-border: #555;
+    --accent: #b07cff;
+    --button-gradient: linear-gradient(135deg, #a266ff, #ff6ba4);
+}
+
+body.light {
+    --bg-color: #f2f2ff;
+    --card-bg: rgba(255,255,255,0.7);
+    --text-color: #1a1a1a;
+    --subtext-color: #555;
+    --input-border: #999;
+    --accent: #7c4dff;
+    --button-gradient: linear-gradient(135deg, #7c4dff, #ff4fa3);
+}
+
+/* ---------------------------------------------
+   BACKGROUND
+--------------------------------------------- */
+body {
+    background: var(--bg-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating shapes */
+.background .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8db1, #6c39ff);
+    filter: blur(4px);
+    opacity: 0.7;
+    animation: float 8s infinite ease-in-out;
+}
+
+.shape1 {
+    width: 180px; height: 180px;
+    top: -40px; left: -50px;
+}
+.shape2 {
+    width: 140px; height: 140px;
+    bottom: -40px; right: -20px;
+    animation-duration: 10s;
+}
+.shape3 {
+    width: 120px; height: 120px;
+    top: 40%; left: 70%;
+    animation-duration: 12s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-30px) rotate(30deg); }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+/* ---------------------------------------------
+   FORM CARD
+--------------------------------------------- */
+.container {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+}
+
+.form-box {
+    width: 100%;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: fadeIn 0.6s ease;
+}
+
+.hidden { display: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------
+   INPUT FIELDS
+--------------------------------------------- */
+.input-box {
+    position: relative;
+    margin: 20px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--input-border);
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-bottom-color: var(--accent);
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%; left: 0;
+    transform: translateY(-50%);
+    color: var(--subtext-color);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -5px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+/* ---------------------------------------------
+   BUTTON
+--------------------------------------------- */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--button-gradient);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 17px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 100, 200, 0.5);
+}
+
+.switch {
+    text-align: center;
+    margin-top: 15px;
+    color: var(--subtext-color);
+}
+
+.switch a {
+    color: var(--accent);
+    cursor: pointer;
+}
+
+/* ---------------------------------------------
+   THEME TOGGLE BUTTON
+--------------------------------------------- */
+.theme-toggle {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    width: 60px;
+    height: 30px;
+    background: #222;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 3px;
+}
+
+body.light .theme-toggle {
+    background: #ddd;
+}
+
+.theme-toggle .icon {
+    position: absolute;
+    font-size: 18px;
+    transition: 0.4s;
+}
+
+.sun { left: 6px; opacity: 0; }
+.moon { right: 6px; opacity: 1; }
+
+body.light .sun { opacity: 1; }
+body.light .moon { opacity: 0; }
