@@ -1,3 +1,6 @@
+/* ==========================
+   GLOBAL SETTINGS
+========================== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
 * {
@@ -8,9 +11,9 @@
     transition: background 0.4s, color 0.4s, border-color 0.4s;
 }
 
-/* ---------------------------------------------
+/* ==========================
    THEME VARIABLES
---------------------------------------------- */
+========================== */
 body.dark {
     --bg-color: #0d0f14;
     --card-bg: rgba(255,255,255,0.05);
@@ -19,6 +22,7 @@ body.dark {
     --input-border: #555;
     --accent: #b07cff;
     --button-gradient: linear-gradient(135deg, #a266ff, #ff6ba4);
+    --toggle-bg: #222;
 }
 
 body.light {
@@ -29,11 +33,12 @@ body.light {
     --input-border: #999;
     --accent: #7c4dff;
     --button-gradient: linear-gradient(135deg, #7c4dff, #ff4fa3);
+    --toggle-bg: #ddd;
 }
 
-/* ---------------------------------------------
-   BACKGROUND
---------------------------------------------- */
+/* ==========================
+   BODY + BACKGROUND
+========================== */
 body {
     background: var(--bg-color);
     height: 100vh;
@@ -50,20 +55,9 @@ body {
     animation: float 8s infinite ease-in-out;
 }
 
-.shape1 {
-    width: 180px; height: 180px;
-    top: -40px; left: -50px;
-}
-.shape2 {
-    width: 140px; height: 140px;
-    bottom: -40px; right: -20px;
-    animation-duration: 10s;
-}
-.shape3 {
-    width: 120px; height: 120px;
-    top: 40%; left: 70%;
-    animation-duration: 12s;
-}
+.shape1 { width:180px;height:180px; top:-40px; left:-50px; }
+.shape2 { width:140px;height:140px; bottom:-40px; right:-20px; animation-duration:10s; }
+.shape3 { width:120px;height:120px; top:40%; left:70%; animation-duration:12s; }
 
 @keyframes float {
     0% { transform: translateY(0) rotate(0); }
@@ -71,9 +65,9 @@ body {
     100% { transform: translateY(0) rotate(0); }
 }
 
-/* ---------------------------------------------
-   FORM CARD
---------------------------------------------- */
+/* ==========================
+   CONTAINER + FORM BOX
+========================== */
 .container {
     position: absolute;
     top: 50%; left: 50%;
@@ -98,20 +92,12 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-h2 {
-    color: var(--text-color);
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: 600;
-}
+h2 { color: var(--text-color); margin-bottom: 20px; text-align:center; font-weight:600; }
 
-/* ---------------------------------------------
-   INPUT FIELDS
---------------------------------------------- */
-.input-box {
-    position: relative;
-    margin: 20px 0;
-}
+/* ==========================
+   INPUTS + LABELS
+========================== */
+.input-box { position: relative; margin: 20px 0; }
 
 .input-box input {
     width: 100%;
@@ -124,9 +110,7 @@ h2 {
     outline: none;
 }
 
-.input-box input:focus {
-    border-bottom-color: var(--accent);
-}
+.input-box input:focus { border-bottom-color: var(--accent); }
 
 .input-box label {
     position: absolute;
@@ -144,9 +128,21 @@ h2 {
     color: var(--accent);
 }
 
-/* ---------------------------------------------
-   BUTTON
---------------------------------------------- */
+/* Password toggle icon */
+.toggle-password {
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* Checkbox */
+.checkbox-box { margin: 10px 0; color: var(--subtext-color); }
+.checkbox-box input { margin-right: 5px; }
+
+/* ==========================
+   BUTTONS
+========================== */
 .btn {
     width: 100%;
     padding: 12px;
@@ -165,46 +161,47 @@ h2 {
     box-shadow: 0 0 20px rgba(255, 100, 200, 0.5);
 }
 
-.switch {
-    text-align: center;
-    margin-top: 15px;
-    color: var(--subtext-color);
-}
+/* ==========================
+   MESSAGES
+========================== */
+.message { margin-top: 10px; font-size: 14px; display: none; }
+.message.success { color: #4caf50; }
+.message.error { color: #ff4d4d; }
 
-.switch a {
-    color: var(--accent);
-    cursor: pointer;
-}
+/* ==========================
+   SWITCH + FORGOT
+========================== */
+.switch { text-align: center; margin-top: 15px; color: var(--subtext-color); }
+.switch a { color: var(--accent); cursor: pointer; }
 
-/* ---------------------------------------------
+.forgot { text-align: center; margin-top: 5px; }
+.forgot a { color: var(--accent); font-size: 13px; }
+
+/* ==========================
    THEME TOGGLE BUTTON
---------------------------------------------- */
+========================== */
 .theme-toggle {
-    position: absolute;
-    top: 25px;
-    right: 30px;
-    width: 60px;
-    height: 30px;
-    background: #222;
+    position: absolute; top:25px; right:30px;
+    width: 60px; height: 30px;
+    background: var(--toggle-bg);
     border-radius: 50px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    padding: 3px;
+    display: flex; align-items:center;
+    cursor: pointer; padding: 3px;
 }
 
-body.light .theme-toggle {
-    background: #ddd;
+.theme-toggle .icon { position:absolute; font-size:18px; transition:0.4s; }
+.sun { left:6px; opacity:0; } .moon { right:6px; opacity:1; }
+body.light .sun { opacity:1; } body.light .moon { opacity:0; }
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+@media (max-width: 768px) {
+    .container { width: 90%; }
+    .form-box { padding: 20px; }
 }
 
-.theme-toggle .icon {
-    position: absolute;
-    font-size: 18px;
-    transition: 0.4s;
+@media (max-width: 480px) {
+    h2 { font-size: 20px; }
+    .btn { font-size: 15px; padding: 10px; }
 }
-
-.sun { left: 6px; opacity: 0; }
-.moon { right: 6px; opacity: 1; }
-
-body.light .sun { opacity: 1; }
-body.light .moon { opacity: 0; }
